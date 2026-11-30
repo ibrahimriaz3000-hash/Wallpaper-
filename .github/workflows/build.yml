@@ -8,7 +8,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Unzip project
-        run: unzip -o ThemeWallpaperFix.zip
+        run: |
+          ls -la
+          for z in *.zip; do unzip -o "$z"; done
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
